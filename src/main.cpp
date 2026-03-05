@@ -8,7 +8,8 @@ void setup() {
 
   traffic_init();
   sensor_init();
-
+  mqtt_init();
+  
   xTaskCreate(sensorTask,  "Sensor Task",  4096, NULL, 2, NULL);
   xTaskCreate(trafficTask, "Traffic Task", 4096, NULL, 2, NULL);
   xTaskCreate(mqttTask, "MQTT Task", 4096, NULL, 1, NULL);
