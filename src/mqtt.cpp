@@ -5,14 +5,14 @@
 // =====================
 // Config (edit these)
 // =====================
-static const char* WIFI_SSID     = "YOUR_WIFI_SSID";
-static const char* WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
+static const char* WIFI_SSID     = "HCMUT-MEETING";
+static const char* WIFI_PASSWORD = "hcmut@meeting";
 
 // Adafruit IO
 static const char* AIO_SERVER   = "io.adafruit.com";
 static const uint16_t AIO_PORT  = 1883;            // 1883 MQTT, 8883 MQTT over TLS (need WiFiClientSecure)
-static const char* AIO_USERNAME = "YOUR_ADAFRUIT_USERNAME";
-static const char* AIO_KEY      = "YOUR_ADAFRUIT_IO_KEY";
+static const char* AIO_USERNAME = "HackerBu";
+static const char* AIO_KEY      = "";
 
 // Feeds (make sure these feeds exist in Adafruit IO)
 static const char* FEED_TEMP = "temperature";
@@ -131,7 +131,7 @@ bool mqtt_publish_light(int lightPct) {
   if (!ok) Serial.println("[MQTT] publish light failed");
   return ok;
 }
-// Optional FreeRTOS task: run mqtt_loop continuously
+
 void mqttTask(void *pvParameters) {
   (void)pvParameters;
   for (;;) {
