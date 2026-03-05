@@ -3,4 +3,4 @@
 void sensor_init();
 void sensorTask(void *pvParameters);
 
-void sensor_get_latest_all(float *t, float *h, int *light);
+void sensor_get_latest(float *t, float *h, int *light);
