@@ -17,10 +17,12 @@ static const char* AIO_KEY      = "YOUR_ADAFRUIT_IO_KEY";
 // Feeds (make sure these feeds exist in Adafruit IO)
 static const char* FEED_TEMP = "temperature";
 static const char* FEED_HUM  = "humidity";
+static const char* FEED_LIGHT = "light";
 
 // Topics
 static String topicTemp;
 static String topicHum;
+static String topicLight;
 
 // =====================
 // Globals
@@ -73,6 +75,7 @@ static bool mqtt_connect() {
 void mqtt_init() {
   topicTemp = String(AIO_USERNAME) + "/feeds/" + FEED_TEMP;
   topicHum  = String(AIO_USERNAME) + "/feeds/" + FEED_HUM;
+  topicLight = String(AIO_USERNAME) + "/feeds/" + FEED_LIGHT;
 
   mqttClient.setServer(AIO_SERVER, AIO_PORT);
 
@@ -118,6 +121,16 @@ bool mqtt_publish_hum(float h) {
   return ok;
 }
 
+bool mqtt_publish_light(int lightPct) {
+  if (!mqttClient.connected()) return false;
+
+  char payload[8];
+  snprintf(payload, sizeof(payload), "%d", lightPct);
+
+  bool ok = mqttClient.publish(topicLight.c_str(), payload, true);
+  if (!ok) Serial.println("[MQTT] publish light failed");
+  return ok;
+}
 // Optional FreeRTOS task: run mqtt_loop continuously
 void mqttTask(void *pvParameters) {
   (void)pvParameters;
